@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Health-Gurdian</title>
+  <link rel="stylesheet" href="health.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">
+      <i class="fas fa-heart-circle-bolt"></i>
+      <span>Health Guardian</span>
+    </div>
+    <nav class="main-nav">
+      <a href="#">Home</a>
+<a href="#" id="medicineLink">Medicine Recomendation</a>
+<a href="#" onclick="openMedicineReminder()">Medicine Reminder</a>
+      <a href="#" onclick="openEmergencyTab()" >Emergency</a>
+      <a href="#" onclick="openConsultation()">Doctor Consultation</a>
+    </nav>
+    <div class="auth-btn">
+      
+      <button class="login-btn" id="openModalBtn">Login/Register</button>
+    </div>
+    
+  </header>
+  
+
+  <main>
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <i class="fas fa-heart"></i> Your Health, Our Priority
+        </div>
+        <h1>Health Guardian</h1>
+        <h2>Your Digital Health Assistant</h2>
+        <p>
+          Understand your health, get information about possible diseases based on symptoms, and consult with specialist doctors. Also, medicine reminders for elderly and emergency assistance services.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn primary" id="medicineBtn" >Check Medicine</button>
+          <button class="btn secondary" onclick="openConsultation()">Consult a Doctor</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="heart-bg">
+          <p>Healthy Life, Happy Living</p>
+        </div>
+      </div>
+    </section>
+    
+    
+
+    <section class="services" id="services">
+      <h2>Our Services</h2>
+      <p>Swasthya Mitra Suraksha helps you take care of your health. Here are our main services:</p>
+    
+      <div class="service-cards" id="serviceCard" >
+        <div class="service-card">
+          <img src="data:image/jpeg;base64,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" alt="Symptom Checker">
+          <div class="icon-circle"><i class="fas fa-stethoscope"></i></div>
+          <h3>Medicine Recomendation</h3>
+          <p>
+            Get personalized medicine recommendations based on your symptoms and health history
+          </p>
+        </div>
+    
+        <div class="service-card" onclick="openMedicineReminder()">
+          <img src="https://th.bing.com/th/id/OIP.jqgORUX2mPXRnBgQwpGNtgHaE8?w=257&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Medicine Reminder">
+          <div class="icon-circle"><i class="fas fa-clock"></i></div>
+          <h3>Medicine Reminder</h3>
+          <p>Set reminders for elderly to take medicines on time and stay healthy.</p>
+        </div>
+    
+        <div class="service-card" onclick="openEmergencyTab()">
+          <img src="https://i.pinimg.com/736x/ac/b6/1c/acb61c8c1a259cf5a94c66ca1a00a279.jpg" alt="Emergency Services">
+          <div class="icon-circle"><i class="fas fa-heartbeat"></i></div>
+          <h3>Emergency Services</h3>
+          <p>Alert doctors and ambulance immediately in emergency situations.</p>
+        </div>
+    
+        <div class="service-card" onclick="openConsultation()">
+          <img src="https://th.bing.com/th/id/OIP._XHkO2NacoGqRZfccOpDUgHaE9?w=287&h=192&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Doctor Consultation">
+          <div class="icon-circle"><i class="fas fa-comment-medical"></i></div>
+          <h3>Doctor Consultation</h3>
+          <p>Get online consultation and advice from specialist doctors.</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="testimonials" id="testimonials">
+      <h2>What Our Users Say</h2>
+      <p>Thousands of people have improved their healthcare with Swasthya Mitra Suraksha.<br>Here are some shared experiences:</p>
+    
+      <div class="testimonial-cards">
+    
+        <div class="testimonial-card">
+          <img src="https://www.bing.com/th/id/OIP.PeYLUDOufHydTXj6ZKEQoQHaHa?w=105&h=105&c=8&rs=1&qlt=90&r=0&o=6&dpr=1.3&pid=3.1&rm=2" alt="Ramesh Verma">
+          <h3>Ramesh Verma</h3>
+          <span>67 years, New Delhi</span>
+          <p>"Swasthya Mitra Suraksha has helped me a lot in taking my medicines on time. Now I don't have to worry about my medications."</p>
+          <div class="stars">★★★★★</div>
+        </div>
+    
+        <div class="testimonial-card">
+          <img src="https://www.bing.com/th/id/OIP.RbObCUT722CnkIMEua3K0wHaJ2?w=72&h=100&c=8&rs=1&qlt=90&r=0&o=6&dpr=1.3&pid=3.1&rm=2" alt="Sunita Agarwal">
+          <h3>Sunita Agarwal</h3>
+          <span>42 years, Mumbai</span>
+          <p>"My child had a fever and I didn't know what to do. The Medicine Recomendation gave me immediate right medicine and we consulted a doctor right away."</p>
+          <div class="stars">★★★★★</div>
+        </div>
+    
+        <div class="testimonial-card">
+          <img src="https://www.bing.com/th/id/OIP.pMDJeVuNDuA2X91Nd4ugeQHaLG?w=150&h=225&c=8&rs=1&qlt=90&r=0&o=6&dpr=1.3&pid=3.1&rm=2
+        " alt="Anil Patel">
+          <h3>Anil Patel</h3>
+          <span>58 years, Ahmedabad</span>
+          <p>"One night I had chest pain and used the emergency help. The ambulance arrived in 10 minutes. This app saved my life."</p>
+          <div class="stars">★★★★★</div>
+        </div>
+    
+      </div>
+    </section>
+    
+    
+  </main>
+
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section about">
+        <h3><i class="fas fa-heartbeat"></i> Health Guardian</h3>
+        <p>Your health is our priority. We are at your service 24×7.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-section links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Medicine Recomendation</a></li>
+          <li><a href="#">Medicine Reminder</a></li>
+          <li><a href="#">Emergency</a></li>
+          <li><a href="#">Doctor Consultation</a></li>
+        </ul>
+      </div>
+      <div class="footer-section services">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Online Consultation</a></li>
+          <li><a href="#">Medicine Delivery</a></li>
+          <li><a href="#">Health Insurance</a></li>
+          <li><a href="#">Vaccination</a></li>
+          <li><a href="#">Lab Tests</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> MITS Gwalior, Gole ka Mandir, Gwalior, M.P. - 474001</p>
+        <p><i class="fas fa-phone-alt"></i> 1800-123-4567</p>
+        <p><i class="fas fa-envelope"></i> contact@swasthyamitra.in</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Health Guardian by Unnati Jain & Anushka Mishra. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Authentication -->
+<div id="authModal" style="display: none; justify-content: center; align-items: center; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0, 0, 0, 0.4); z-index: 1000;">
+    <div style="background: white; border-radius: 10px; width: 360px; padding: 20px 30px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); position: relative;">
+
+      <span id="closeModal" style="position: absolute; top: 10px; right: 20px; font-size: 24px; font-weight: bold; color: #888; cursor: pointer;">&times;</span>
+
+      <div style="margin-bottom: 20px;">
+        <h2 style="margin: 0;">❤️ Health Guardian</h2>
+        <p style="font-size: 14px; color: gray; margin-bottom: 20px;">Your health journey begins here</p>
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+          <button id="loginTab" class="active" style="flex: 1; padding: 10px; border: none; background: white; font-weight: bold; cursor: pointer; border-radius: 6px; border: 1px solid #ddd;">Login</button>
+          <button id="registerTab" style="flex: 1; padding: 10px; border: none; background: #f2f2f2; font-weight: bold; cursor: pointer; border-radius: 6px;">Register</button>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="form" style="display: flex; flex-direction: column;">
+        <label>Email</label>
+        <div style="margin-bottom: 15px;">
+          <input type="email" placeholder="your@email.com" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+        </div>
+        <label>Password</label>
+        <div style="margin-bottom: 15px;">
+          <input type="password" placeholder="••••••••" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 15px;">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button type="submit" style="background: #c7a95c; color: white; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="form" style="display: none; flex-direction: column;">
+        <label>Full Name</label>
+        <div style="margin-bottom: 15px;">
+          <input type="text" placeholder="Your-name" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+        </div>
+        <label>Email</label>
+        <div style="margin-bottom: 15px;">
+          <input type="email" placeholder="your@email.com" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+        </div>
+        <label>Password</label>
+        <div style="margin-bottom: 15px;">
+          <input type="password" placeholder="••••••••" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+        </div>
+        <label>Confirm Password</label>
+        <div style="margin-bottom: 15px;">
+          <input type="password" placeholder="••••••••" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+        </div>
+        <label style="font-size: 13px; margin-bottom: 15px;">
+          <input type="checkbox" required>
+          I agree to the <a href="#" style="color: #c7a95c; text-decoration: none;">Terms of Service</a> and <a href="#" style="color: #c7a95c; text-decoration: none;">Privacy Policy</a>
+        </label>
+        <button type="submit" style="background: #c7a95c; color: white; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+
+
+
+
+
+  
+  
+
+
+
+<!-- Medicine Recommendation  -->
+<div id="symptomTab" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); z-index: 9999; justify-content: center; align-items: center; font-family: Arial, sans-serif;">
+  <div style="position: relative; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 0 15px rgba(0,0,0,0.3); width: 90%; max-width: 500px;">
+
+    <!-- Close Button -->
+    <button onclick="document.getElementById('symptomTab').style.display='none'" style="position: absolute; top: 10px; right: 10px; background-color: transparent; color: #444; font-size: 24px; border: none; cursor: pointer;">×</button>
+
+    <h1 style="text-align: center; margin-bottom: 20px; color: #333;">🩺 Symptom Checker</h1>
+
+    <form id="symptomForm">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="fever"> Fever</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="cough"> Cough</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="headache"> Headache</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="cold"> Cold</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="fatigue"> Fatigue</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="body pain"> Body Pain</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="sore throat"> Sore Throat</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="diarrhea"> Diarrhea</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="nausea"> Nausea</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="vomiting"> Vomiting</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="congestion"> Nasal Congestion</label>
+        <label style="flex: 1 1 45%; background: #f9f9f9; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><input type="checkbox" name="symptom" value="dizziness"> Dizziness</label>
+      </div>
+
+      <!-- Buttons -->
+      <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+        <button type="button" onclick="checkSymptoms()" style="padding: 10px 20px; background:#c7a95c ; color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;">Check Symptoms</button>
+        <button type="reset" onclick="resetForm()" style="padding: 10px 20px; background: #c7a95c; color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;">Reset</button>
+      </div>
+    </form>
+
+    <div id="result" style="margin-top: 20px; font-size: 16px; color: #333;"></div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Medicine Reminder Tab -->
+  
+<div id="medicineReminderTab" class="popup hidden">
+  <div class="popup-content">
+
+    <!--Close Button -->
+    <span class="close-btn" onclick="closeMedicineReminder()">×</span>
+    <h2>Medicine Reminder</h2>
+    <p>Set reminders for your medicines and receive alerts to take them on time.</p>
+
+    <!--to Add Reminder -->
+    <div class="form-container">
+      <h3>Add New Medicine Reminder</h3>
+      <div class="form-group">
+        <label>Medicine Name</label>
+        <input type="text" placeholder="Example: Calcium tablets" />
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" />
+      </div>
+      <div class="form-group">
+        <label>Dosage</label>
+        <input type="text" placeholder="Example: 1 tablet" />
+      </div>
+      <div class="form-group">
+        <label>Frequency</label>
+        <select>
+          <option>Daily</option>
+          <option>Twice a Day</option>
+          <option>Weekly</option>
+        </select>
+      </div>
+      <button class="add-btn" id="addReminderBtn">➕ Add Reminder</button>
+    </div>
+
+    <!--Existing Reminders -->
+    <div class="reminder-list">
+      <h3>Your Medicine Reminders</h3>
+      <div class="reminder-item">
+        <div class="reminder-info">
+        </div>
+        <div class="reminder-actions">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--Popup Notification -->
+<div id="popupNotification" class="popup-notification hidden">
+  ✅ Reminder added successfully!
+</div>
+
+
+
+
+
+<!-- Emergency-->
+<div id="emergencyTab" class="emergency-tab hidden">
+  <div class="emergency-container">
+    <!--Immediate Emergency Numbers -->
+    <div class="emergency-left">
+      <h3>Immediate Emergency Numbers</h3>
+      <p>Call these numbers immediately in case of emergency:</p>
+      <ul>
+        <li>National Emergency Number <button>📞 112</button></li>
+        <li>Ambulance <button>📞 108</button></li>
+        <li>Police <button>📞 100</button></li>
+        <li>Fire Service <button>📞 101</button></li>
+        <li>Women Helpline <button>📞 1091</button></li>
+        <li>Child Helpline <button>📞 1098</button></li>
+      </ul>
+    </div>
+
+    <!--Emergency Alert Form -->
+    <div class="emergency-right">
+      <h3>🚨 Send Emergency Alert</h3>
+      <p>Notify our emergency response team immediately</p>
+      <form id="emergenc-form">
+      <input type="text" placeholder="Enter full name" />
+      <input type="text" placeholder="Your contact number" />
+      <input type="text" placeholder="Your current location" />
+      <textarea placeholder="Provide a brief description of the emergency situation"></textarea>
+
+      <button  class="send-alert-btn" onclick="showNotification()">Send Emergency Alert</button>
+    
+    </form></div>
+   <div id="notification" class="hidden">
+    ✅ Emergency alert send successfully!
+    The emergency response team will contact you shortly.
+  </div>
+  </div>
+
+  <!--Close Button -->
+  <button onclick="closeEmergencyTab()" class="close-tab-btn">✖</button>
+</div>
+
+
+
+
+
+
+
+<!-- Doctor Consultation Tab -->
+<div id="consultationTab" class="popup hidden">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closeConsultation()">×</span>
+      <h2>Doctor Consultation</h2>
+      <p>Receive consultation from specialist doctors via video, phone, or in-person.</p>
+
+      <h3>Available Doctors</h3>
+      <div class="doctor-list">
+        <!-- Doctor 1 -->
+         <div class="doctor-card" style="background:#fff; border-radius:12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); padding: 15px; width: 200px; cursor: pointer; text-align:center;">
+          <img src="https://th.bing.com/th/id/OIP.DnJZXH-_Aok0gn3k1PzQ-gHaHa?w=187&h=186&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Dr. Priya Sharma" />
+          <h4>Dr. Priya Sharma</h4>
+          <p>General Medicine<br>Experience: 12 years</p>
+          <small>AIIMS, Delhi</small>
+        </div>
+
+        <!-- Doctor 2 -->
+         <div class="doctor-card" style="background:#fff; border-radius:12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); padding: 15px; width: 200px; cursor: pointer; text-align:center;">
+       
+          <img src="https://th.bing.com/th/id/OIP.aHEMD2d47wq7Pkd1bhyJMgHaHa?w=180&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Dr. Amit Patel" />
+          <h4>Dr. Amit Patel</h4>
+          <p>Cardiologist<br>Experience: 15 years</p>
+          <small>Fortis, Mumbai</small>
+        </div>
+
+        <!-- Doctor 3 -->
+        <div class="doctor-card" style="background:#fff; border-radius:12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); padding: 15px; width: 200px; cursor: pointer; text-align:center;">
+          <img src="https://th.bing.com/th/id/OIP.kYaPHYcRLsrIqjUKYZaIVQHaJ4?w=156&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Dr. Sanjana Gupta" />
+          <h4>Dr. Sanjana Gupta</h4>
+          <p>Pediatrician<br>Experience: 8 years</p>
+          <small>Max Hospital, Delhi</small>
+        </div>
+
+        <!-- Doctor 4 -->
+        <div class="doctor-card unavailable" style="background:#f8f8f8; border-radius:12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); padding: 15px; width: 200px; text-align:center; color: #999; cursor: default;">
+          <img src="https://th.bing.com/th/id/OIP.9vjwmAhiynV6i_J1fybJFQHaHa?w=201&h=201&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Dr. Rajiv Khanna" />
+          <h4>Dr. Rajiv Khanna</h4>
+          <p>Neurologist<br>Experience: 18 years</p>
+          <small>Medanta, Gurugram</small>
+          <span class="status">Currently Unavailable</span>
+        </div>
+      </div>
+
+      
+    </div>
+  </div>
+
+
+
+
+
+<div id="consultation-modal" style="display:none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+    <div style="background-color: #fff; margin: 50px auto; padding: 20px; width: 90%; max-width: 400px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); position: relative;">
+      <span class="close" style="position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer;">&times;</span>
+      <h2 style="margin-top: 0; text-align:center;">Book Consultation</h2>
+
+      <div class="consultation-type" style="display: flex; justify-content: space-between; margin: 10px 0;">
+        <button class="type-btn active" style="flex: 1; margin: 0 4px; padding: 10px; background-color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Video</button>
+        <button class="type-btn" style="flex: 1; margin: 0 4px; padding: 10px; background-color: #eee; border: none; border-radius: 6px; cursor: pointer;">Phone</button>
+        <button class="type-btn" style="flex: 1; margin: 0 4px; padding: 10px; background-color: #eee; border: none; border-radius: 6px; cursor: pointer;">In-Person</button>
+      </div>
+
+      <input type="text" placeholder="Enter your full name" style="width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px;" />
+      <input type="text" placeholder="Your contact number" style="width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px;" />
+      <input type="date" style="width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px;" />
+
+      <div class="time-slots" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;">
+        <button style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; cursor: pointer;">10:00 AM</button>
+        <button style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; cursor: pointer;">10:30 AM</button>
+        <button style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; cursor: pointer;">11:00 AM</button>
+        <button style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; cursor: pointer;">11:30 AM</button>
+        <button style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; cursor: pointer;">12:00 PM</button>
+        <button style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; cursor: pointer;">4:00 PM</button>
+        <button style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; cursor: pointer;">4:30 PM</button>
+        <button style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; cursor: pointer;">5:00 PM</button>
+        <button style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; cursor: pointer;">5:30 PM</button>
+        <button style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; cursor: pointer;">6:00 PM</button>
+      </div>
+
+      <br />
+
+      <button class="book-btn" style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: #c7b389; cursor: pointer;">📅 Book Consultation</button>
+
+      <p style="font-size: 12px; color: #777;">By booking, you agree to our terms and conditions.</p>
+    </div>
+  </div>
+
+  <div id="consultation-notification" style="display: none; background-color: #dff0d8; color: #3c763d; border: 1px solid #d6e9c6; padding: 10px; margin-top: 10px; border-radius: 5px; font-size: 14px; text-align: center; max-width: 400px; margin-left: auto; margin-right: auto;">
+    ✅ Your consultation has been booked successfully!
+  </div>
+
+<script src="health.js"></script>
+
+
+
+
+  </body>
+  </html>
+
+
+
+
+
+
+
+
